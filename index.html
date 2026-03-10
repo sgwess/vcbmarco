@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VCB Idiomas — Calendário Editorial</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #1A2E45;
+    --mustard: #E8A020;
+    --mustard-light: #F5C05A;
+    --off-white: #F5F0E8;
+    --cream: #FAF7F2;
+    --red-vcb: #C0392B;
+    --blue-vcb: #2980B9;
+    --green-vcb: #27AE60;
+    --text-dark: #1A1A1A;
+    --text-mid: #4A4A4A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--navy);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--off-white);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--navy);
+    border-bottom: 1px solid rgba(232,160,32,0.2);
+    padding: 28px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo-letters {
+    display: flex;
+    gap: 2px;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -1px;
+  }
+
+  .logo-v { color: var(--red-vcb); }
+  .logo-c { color: var(--blue-vcb); }
+  .logo-b { color: var(--green-vcb); }
+
+  .logo-sub {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    border-left: 1px solid rgba(245,240,232,0.2);
+    padding-left: 16px;
+  }
+
+  .header-meta {
+    text-align: right;
+  }
+
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--mustard);
+    font-style: italic;
+  }
+
+  .header-period {
+    font-size: 11px;
+    color: rgba(245,240,232,0.4);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--navy-mid);
+    border-bottom: 1px solid rgba(232,160,32,0.1);
+    padding: 16px 48px;
+    display: flex;
+    gap: 40px;
+  }
+
+  .stat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .stat-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: rgba(245,240,232,0.5);
+    letter-spacing: 0.5px;
+  }
+
+  .stat-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--mustard);
+    font-weight: 500;
+  }
+
+  .dot-reel { background: #E74C3C; }
+  .dot-carrossel { background: #3498DB; }
+  .dot-estatico { background: var(--mustard); }
+  .dot-story { background: var(--green-vcb); }
+
+  /* FILTER TABS */
+  .filters {
+    padding: 24px 48px 0;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    background: transparent;
+    border: 1px solid rgba(245,240,232,0.15);
+    color: rgba(245,240,232,0.5);
+    padding: 7px 18px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover,
+  .filter-btn.active {
+    background: var(--mustard);
+    border-color: var(--mustard);
+    color: var(--navy);
+  }
+
+  /* GRID */
+  .calendar-grid {
+    padding: 32px 48px 80px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px;
+  }
+
+  /* CARD */
+  .post-card {
+    background: var(--navy-mid);
+    border: 1px solid rgba(245,240,232,0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+  }
+
+  .post-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(232,160,32,0.3);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  }
+
+  .post-card.hidden {
+    display: none;
+  }
+
+  .card-preview {
+    height: 180px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* FORMAT BADGES */
+  .format-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    z-index: 2;
+  }
+
+  .badge-reel { background: #E74C3C; color: white; }
+  .badge-carrossel { background: #3498DB; color: white; }
+  .badge-estatico { background: var(--mustard); color: var(--navy); }
+  .badge-story { background: var(--green-vcb); color: white; }
+
+  .day-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(13,27,42,0.85);
+    border: 1px solid rgba(232,160,32,0.3);
+    color: var(--mustard);
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    z-index: 2;
+  }
+
+  .card-body {
+    padding: 20px;
+  }
+
+  .pillar-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--mustard);
+    margin-bottom: 8px;
+    opacity: 0.8;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--off-white);
+    margin-bottom: 10px;
+  }
+
+  .card-hook {
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(245,240,232,0.55);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-top: 1px solid rgba(245,240,232,0.06);
+    margin-top: 4px;
+  }
+
+  .weekday {
+    font-size: 11px;
+    color: rgba(245,240,232,0.35);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .see-more {
+    font-size: 11px;
+    color: var(--mustard);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(13,27,42,0.92);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    backdrop-filter: blur(8px);
+  }
+
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal {
+    background: var(--navy-mid);
+    border: 1px solid rgba(232,160,32,0.2);
+    border-radius: 20px;
+    max-width: 820px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: scale(0.95) translateY(20px);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .modal-overlay.open .modal {
+    transform: scale(1) translateY(0);
+  }
+
+  .modal-header {
+    padding: 28px 32px 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .modal-close {
+    background: rgba(245,240,232,0.08);
+    border: none;
+    color: var(--off-white);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+
+  .modal-close:hover { background: rgba(232,160,32,0.2); }
+
+  .modal-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--off-white);
+    margin-bottom: 6px;
+  }
+
+  .modal-pillar {
+    font-size: 11px;
+    color: rgba(245,240,232,0.4);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .modal-body {
+    padding: 24px 32px 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  @media (max-width: 640px) {
+    .modal-body { grid-template-columns: 1fr; }
+    .calendar-grid { padding: 24px 20px 60px; }
+    .stats-bar, .filters, header { padding-left: 20px; padding-right: 20px; }
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--mustard);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(232,160,32,0.2);
+  }
+
+  .section-content {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: rgba(245,240,232,0.75);
+    white-space: pre-line;
+  }
+
+  .visual-box {
+    background: rgba(13,27,42,0.6);
+    border: 1px solid rgba(245,240,232,0.08);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 0;
+  }
+
+  .copy-box {
+    background: rgba(13,27,42,0.6);
+    border: 1px solid rgba(245,240,232,0.08);
+    border-radius: 12px;
+    padding: 16px;
+  }
+
+  .copy-highlight {
+    background: rgba(232,160,32,0.1);
+    border-left: 3px solid var(--mustard);
+    padding: 12px 14px;
+    border-radius: 0 8px 8px 0;
+    margin: 10px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--off-white);
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  /* PREVIEW VISUALS */
+  .preview-gradient-1 {
+    background: linear-gradient(135deg, #0D1B2A 0%, #1A3A5C 50%, #0D2840 100%);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .preview-text-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--off-white);
+    line-height: 1.3;
+  }
+
+  .preview-accent {
+    font-size: 28px;
+  }
+
+  .preview-mustard-line {
+    width: 40px;
+    height: 3px;
+    background: var(--mustard);
+    border-radius: 2px;
+    margin: 6px auto;
+  }
+
+  .preview-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+  }
+
+  /* SCROLLBAR */
+  .modal::-webkit-scrollbar { width: 4px; }
+  .modal::-webkit-scrollbar-track { background: transparent; }
+  .modal::-webkit-scrollbar-thumb { background: rgba(232,160,32,0.3); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-area">
+    <div class="logo-letters">
+      <span class="logo-v">V</span>
+      <span class="logo-c">C</span>
+      <span class="logo-b">B</span>
+    </div>
+    <div class="logo-sub">Idiomas &amp; Turismo</div>
+  </div>
+  <div class="header-meta">
+    <div class="header-title">Calendário Editorial</div>
+    <div class="header-period">30 dias · 1 post por dia</div>
+  </div>
+</header>
+
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-dot dot-reel"></div>
+    <span class="stat-label">Reels</span>
+    <span class="stat-count">8</span>
+  </div>
+  <div class="stat">
+    <div class="stat-dot dot-carrossel"></div>
+    <span class="stat-label">Carrosséis</span>
+    <span class="stat-count">8</span>
+  </div>
+  <div class="stat">
+    <div class="stat-dot dot-estatico"></div>
+    <span class="stat-label">Estáticos</span>
+    <span class="stat-count">8</span>
+  </div>
+  <div class="stat">
+    <div class="stat-dot dot-story"></div>
+    <span class="stat-label">Stories</span>
+    <span class="stat-count">6</span>
+  </div>
+</div>
+
+<div class="filters">
+  <button class="filter-btn active" onclick="filterPosts('all', this)">Todos os 30 dias</button>
+  <button class="filter-btn" onclick="filterPosts('reel', this)">🎬 Reels</button>
+  <button class="filter-btn" onclick="filterPosts('carrossel', this)">📋 Carrosséis</button>
+  <button class="filter-btn" onclick="filterPosts('estatico', this)">🖼️ Estáticos</button>
+  <button class="filter-btn" onclick="filterPosts('story', this)">📱 Stories</button>
+  <button class="filter-btn" onclick="filterPosts('educativo', this)">📚 Educativo</button>
+  <button class="filter-btn" onclick="filterPosts('mito', this)">💥 Quebra Mitos</button>
+  <button class="filter-btn" onclick="filterPosts('inspiracao', this)">✨ Inspiração</button>
+  <button class="filter-btn" onclick="filterPosts('comunidade', this)">❤️ Comunidade</button>
+</div>
+
+<div class="calendar-grid" id="grid"></div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div style="flex:1">
+        <div class="modal-meta" id="modalMeta"></div>
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-pillar" id="modalPillar"></div>
+      </div>
+      <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const posts = [
+  {
+    day: 1, weekday: "Segunda",
+    format: "estatico", pillar: "inspiracao",
+    title: "O mundo não espera você aprender o idioma perfeito.",
+    hook: "Ele espera você ter coragem de tentar.",
+    preview_emoji: "🌍",
+    preview_color: "linear-gradient(135deg, #0D1B2A 0%, #1C3A56 60%, #0D2A3E 100%)",
+    visual: `Fundo escuro (navy da VCB). No centro, uma citação em Playfair Display itálico grande:
+
+"O mundo não espera você aprender o idioma perfeito."
+
+Abaixo, menor: "Ele espera você ter coragem de tentar."
+
+Uma linha dourada horizontal divide as duas frases. Logo VCB no rodapé. Sem poluição visual — fundo limpo, tipografia elegante, textura sutil de mapa-mundi com opacidade 8%.`,
+    copy: `O mundo não espera você aprender o idioma perfeito.
+
+Ele espera você ter coragem de tentar.
+
+Cada palavra que você usa abre uma porta. Cada conversa que você enfrenta constrói confiança.
+
+Você não precisa ser fluente para começar a viver o mundo.
+
+Você precisa começar a viver o mundo para se tornar fluente.
+
+#VCBIdiomas #AprendaComOMundo #VilaVelha #Inglês #Intercâmbio`,
+    structure: `Post estático quadrado (1080×1080px). Paleta navy + mustard. Tipografia: Playfair Display para a frase principal, DM Sans para o subtexto. Textura de mapa com 8% de opacidade no fundo.`
+  },
+  {
+    day: 2, weekday: "Terça",
+    format: "reel", pillar: "mito",
+    title: "Você não precisa morar fora para falar inglês de verdade",
+    hook: "A maior mentira que te contaram sobre aprender inglês",
+    preview_emoji: "🎬",
+    preview_color: "linear-gradient(135deg, #1A0D0D 0%, #3D1A1A 50%, #1A0D0D 100%)",
+    visual: `Vídeo com professor na frente de um quadro branco ou parede limpa. Começa com close no rosto, câmera estável. Cortes rápidos para ilustrações ou textos na tela com efeito cinético. Paleta VCB nos textos sobrepostos.`,
+    copy: `[GANCHO — 0:00–0:04]
+Close no professor olhando direto pra câmera:
+"A maior mentira sobre inglês? Que você precisa morar fora pra falar de verdade."
+
+[DESENVOLVIMENTO — 0:05–0:45]
+Voz firme, ritmo natural:
+"Pessoas que moram fora e não estudam continuam sem falar. Pessoas que estudam de verdade aqui chegam no aeroporto e já estão se comunicando.
+
+A diferença não é a geografia. É o que você faz com o idioma enquanto ainda está aqui.
+
+Filmes sem legenda. Séries. Música. Conversa na aula. Aula com método. Tudo isso importa mais do que um passaporte.
+
+O ambiente que você cria conta tanto quanto o lugar onde você vive."
+
+[CONCLUSÃO — 0:46–0:55]
+"Você pode começar a construir esse mundo hoje. Sem precisar sair do Brasil."
+
+[CTA na tela]
+"Comenta aqui: você tem o hábito de consumir algum conteúdo em inglês?"`,
+    structure: `Reel 9:16. 45–55 segundos. Professor on camera. Textos cinéticos nas pausas. Música de fundo instrumental leve. Legenda automática ativada.`
+  },
+  {
+    day: 3, weekday: "Quarta",
+    format: "carrossel", pillar: "educativo",
+    title: "O que muda na sua vida quando você aprende um segundo idioma",
+    hook: "Não estamos falando de currículo. Estamos falando de vida.",
+    preview_emoji: "📋",
+    preview_color: "linear-gradient(135deg, #0D1B2A 0%, #152840 60%, #0D2030 100%)",
+    visual: `Slide 1 (capa): Fundo navy, título em Playfair Display bold: "O que muda na sua vida quando você aprende um segundo idioma." Linha dourada. Logo VCB.
+
+Slides 2–6: Fundo off-white com texto escuro. Cada slide = 1 mudança real.
+
+Slide 7 (encerramento): Fundo navy, pergunta de engajamento.`,
+    copy: `SLIDE 1 — CAPA
+"O que muda na sua vida quando você aprende um segundo idioma"
+(Não estamos falando de currículo. Estamos falando de vida.)
+
+SLIDE 2
+🌍 Você começa a entender culturas que antes pareciam distantes
+Idioma não é só gramática. É a lógica de como um povo pensa. Quando você aprende, o mundo faz mais sentido.
+
+SLIDE 3
+✈️ Viajar vira outra experiência
+Deixa de ser turista perdido e passa a ser alguém que navega de verdade. Faz pedido, pede indicação, entende a piada local.
+
+SLIDE 4
+💼 Portas profissionais aparecem onde antes não existiam
+Não porque você colocou no currículo. Porque você pode estar numa reunião, num e-mail, numa apresentação — e funcionar.
+
+SLIDE 5
+🎙️ Sua confiança cresce de formas inesperadas
+Quem aprende a se comunicar em outra língua descobre que consegue mais do que imaginava. Isso transborda pra tudo.
+
+SLIDE 6
+🤝 Você conecta com pessoas que antes eram inacessíveis
+Amigos de outros países. Professores internacionais. Comunidades online. O mundo fica menor — no bom sentido.
+
+SLIDE 7 — ENCERRAMENTO
+"Qual dessas mudanças você mais quer sentir na sua vida?"
+👇 Comenta aqui
+Logo VCB + @vcbidiomas`,
+    structure: `7 slides. Capa navy/mustard. Slides de conteúdo: fundo off-white, ícone, texto em duas camadas (frase grande + explicação). Último slide: navy com CTA.`
+  },
+  {
+    day: 4, weekday: "Quinta",
+    format: "story", pillar: "comunidade",
+    title: "Como você diz 'saudade' pra alguém que nunca sentiu?",
+    hook: "Enquete + conversa sobre o que o português tem que nenhum idioma tem.",
+    preview_emoji: "📱",
+    preview_color: "linear-gradient(135deg, #0D2810 0%, #1A4020 50%, #0D2010 100%)",
+    visual: `Story vertical (1080×1920px). Fundo navy com gradiente sutil. Texto centralizado: a pergunta em destaque. Abaixo, sticker de enquete nativo do Instagram: "Tem como traduzir? / Impossível 😅". Segundo story com caixa de resposta aberta.`,
+    copy: `STORY 1 — ENQUETE
+Texto: "Como você explica 'saudade' pra alguém de outro país?"
+
+[Sticker de enquete]
+Opção A: Dá pra traduzir
+Opção B: Impossível 😅
+
+STORY 2 — CAIXA DE RESPOSTA
+"Conta pra gente: você já tentou explicar algo em português que nenhum idioma consegue traduzir? Qual palavra foi?"
+
+STORY 3 — RESPOSTA DA VCB (postar no dia seguinte)
+Repostar as melhores respostas com crédito. Virar conteúdo de comunidade.`,
+    structure: `3 stories sequenciais. Story 1: enquete. Story 2: caixa de perguntas. Story 3 (dia seguinte): repost das melhores respostas. Fundo navy + mustard. Tipografia DM Sans bold.`
+  },
+  {
+    day: 5, weekday: "Sexta",
+    format: "estatico", pillar: "inspiracao",
+    title: "Cada idioma que você aprende é um par de óculos novo",
+    hook: "O mundo não muda. Você muda a forma de enxergar ele.",
+    preview_emoji: "👓",
+    preview_color: "linear-gradient(135deg, #1A1A0D 0%, #2E2E10 50%, #1A1A0D 100%)",
+    visual: `Composição dividida ao meio: lado esquerdo com foto em preto e branco de uma rua comum, lado direito com a mesma rua colorida e vibrante. Sobre a imagem, tipografia Playfair Display: "Cada idioma que você aprende é um par de óculos novo." Linha dourada separando os lados. Logo VCB.`,
+    copy: `Cada idioma que você aprende é um par de óculos novo.
+
+O mundo não muda. Você muda a forma de enxergar ele.
+
+Uma palavra nova não é só vocabulário. É uma perspectiva que antes não existia pra você.
+
+Quantos pares de óculos você quer ter?
+
+🌍 VCB Idiomas & Turismo — Vila Velha, ES
+#Inglês #Francês #Espanhol #Idiomas #MundoReal`,
+    structure: `Post estático 1080×1080px. Split visual: P&B vs colorido. Tipografia elegante em overlay. Paleta VCB.`
+  },
+  {
+    day: 6, weekday: "Sábado",
+    format: "reel", pillar: "comunidade",
+    title: "Aquele momento em que você entendeu tudo sem legenda",
+    hook: "Conta pra gente quando foi a sua primeira vez",
+    preview_emoji: "🎯",
+    preview_color: "linear-gradient(135deg, #0D1B2A 0%, #1A3050 50%, #0D1B2A 100%)",
+    visual: `Vídeo dinâmico. Começa com aluno ou professor olhando pra tela com expressão de surpresa/felicidade. Corte rápido para texto animado na tela. Estilo leve, quase de bastidor.`,
+    copy: `[GANCHO — 0:00–0:04]
+Texto na tela + voz: "Tem um momento específico que todo estudante de idioma nunca esquece."
+
+[DESENVOLVIMENTO — 0:05–0:40]
+"É aquele dia em que você tá assistindo uma série, uma entrevista, ouvindo uma música — e de repente percebe: não ativei a legenda.
+
+E entendi tudo.
+
+Esse momento não tem preço. É quando o idioma sai da cabeça e entra na sua vida.
+
+Pode ser uma frase. Uma cena. Uma conversa.
+
+Mas quando acontece, você sabe que algo mudou."
+
+[CONCLUSÃO — 0:41–0:55]
+"Pra quem já passou por isso: comenta aqui qual foi o momento.
+Pra quem ainda não: a gente tá aqui pra te ajudar a chegar lá."
+
+[CTA]
+"Comenta: qual série, música ou filme foi o seu ponto de virada?"`,
+    structure: `Reel 9:16. 55 segundos. Mistura de câmera frontal e texto animado. Música emocional/inspiradora de fundo.`
+  },
+  {
+    day: 7, weekday: "Domingo",
+    format: "carrossel", pillar: "mito",
+    title: "Fluência não é falar sem errar. Nunca foi.",
+    hook: "A definição que te deixou travado por anos",
+    preview_emoji: "💥",
+    preview_color: "linear-gradient(135deg, #1A0D0D 0%, #2A1515 50%, #1A0D0D 100%)",
+    visual: `Slide 1: Capa impactante. Fundo navy. Texto grande: "Fluência não é falar sem errar." Linha tachando a definição errada. Abaixo: "Nunca foi."
+
+Slides seguintes: desconstrução do mito com design limpo, ícones minimalistas e texto claro.`,
+    copy: `SLIDE 1 — CAPA
+"Fluência não é falar sem errar."
+(Nunca foi.)
+
+SLIDE 2
+A definição errada de fluência travou gerações inteiras de estudantes.
+
+Nativos erram.
+Nativos pausam.
+Nativos usam gírias, vícios de linguagem, expressões regionais.
+
+SLIDE 3
+Fluência real é:
+→ conseguir se comunicar no contexto que você precisa
+→ entender e ser entendido
+→ ter confiança pra continuar mesmo quando erra
+
+SLIDE 4
+O erro não é o oposto do aprendizado.
+O erro é o método.
+
+Cada vez que você fala errado e corrige, seu cérebro registra mais do que qualquer flashcard.
+
+SLIDE 5
+Você já é fluente em algo muito difícil:
+Português.
+
+E errou milhões de vezes pra chegar aqui.
+Com inglês, francês e espanhol não vai ser diferente.
+
+SLIDE 6 — ENCERRAMENTO
+"O que te impede de falar hoje?"
+Comenta aqui 👇
+A gente quer saber.
+
+@vcbidiomas`,
+    structure: `6 slides. Capa navy com tipografia forte. Slides internos: off-white, texto limpo, progressão lógica. Slide final: CTA de engajamento.`
+  },
+  {
+    day: 8, weekday: "Segunda",
+    format: "estatico", pillar: "educativo",
+    title: "3 situações reais onde você vai precisar de inglês na sua próxima viagem",
+    hook: "Não é teoria. É o aeroporto, o hotel e o restaurante.",
+    preview_emoji: "✈️",
+    preview_color: "linear-gradient(135deg, #0D1B35 0%, #102040 50%, #0A1525 100%)",
+    visual: `Layout em grid 3 painéis. Cada painel representa uma situação (aeroporto / hotel / restaurante) com ícone minimalista, cor de acento diferente (vermelho VCB / azul VCB / verde VCB) e uma frase-chave em inglês com tradução. Fundo navy geral. Logo VCB.`,
+    copy: `3 situações reais onde o inglês salva sua viagem 👇
+
+✈️ AEROPORTO
+"My flight was delayed. Can you help me rebook?"
+(Meu voo atrasou. Pode me ajudar a remarcar?)
+
+🏨 HOTEL
+"I'd like a room with a sea view, if possible."
+(Gostaria de um quarto com vista pro mar, se possível.)
+
+🍽️ RESTAURANTE
+"I have a food allergy. Does this dish contain nuts?"
+(Tenho alergia alimentar. Este prato tem nozes?)
+
+Inglês não é só vocabulário.
+É autonomia quando você mais precisa.
+
+#VCBIdiomas #InglêsReal #Viagem #Travel`,
+    structure: `Post estático 1080×1080px. Grid 3 painéis horizontais. Ícone + frase em inglês + tradução. Cada painel com cor de acento VCB. Fundo navy.`
+  },
+  {
+    day: 9, weekday: "Terça",
+    format: "reel", pillar: "inspiracao",
+    title: "O que acontece quando você compra uma passagem antes de se sentir pronto",
+    hook: "Spoiler: você aprende mais nos 15 dias do que em 2 anos de estudo passivo",
+    preview_emoji: "🌎",
+    preview_color: "linear-gradient(135deg, #0D1B2A 0%, #0D3020 50%, #0D1B2A 100%)",
+    visual: `Reel em formato storytelling. Começa com imagem ou vídeo de passagem aérea na tela do celular. Voz off com trilha sonora emocional. Fotos de viagem ou vídeo de arquivo com texto sobreposto.`,
+    copy: `[GANCHO — 0:00–0:05]
+Tela: passagem comprada no app. Voz:
+"Ela comprou a passagem sem se sentir pronta."
+
+[DESENVOLVIMENTO — 0:06–0:48]
+"Tinha estudado inglês por dois anos. Achava que ainda faltava muito.
+
+Mas quando chegou no aeroporto, algo mudou.
+
+Ela precisou fazer o check-in sozinha. Precisou entender a placa. Pedir ajuda. Agradecer. Negociar.
+
+E descobriu que sabia muito mais do que pensava.
+
+O problema nunca foi o idioma.
+Era a falta de contexto real pra usar o que sabia.
+
+A viagem deu esse contexto em 15 dias.
+
+Ela voltou diferente.
+Não porque aprendeu mais palavras.
+Porque descobriu que conseguia."
+
+[CONCLUSÃO — 0:49–0:58]
+"Às vezes o melhor professor é o mundo real.
+A gente te prepara pra ele."
+
+[LOGO + CTA]
+VCB Idiomas & Turismo`,
+    structure: `Reel 9:16. 58 segundos. Storytelling em voz off. Imagens de viagem. Trilha emocional. Texto sobreposto em pontos-chave.`
+  },
+  {
+    day: 10, weekday: "Quarta",
+    format: "story", pillar: "comunidade",
+    title: "Quiz: Que tipo de viajante você seria?",
+    hook: "Story interativo com enquetes para descobrir o perfil de viagem",
+    preview_emoji: "🧳",
+    preview_color: "linear-gradient(135deg, #0D2020 0%, #154030 50%, #0D2020 100%)",
+    visual: `Sequência de 5 stories. Cada um com uma pergunta de múltipla escolha usando sticker de enquete. Design: fundo navy, pergunta em DM Sans bold, opções de resposta coloridas.`,
+    copy: `STORY 1
+"Que tipo de viajante você seria? 🧳 Vamos descobrir juntos!"
+[Visual: avião no fundo, texto em destaque]
+
+STORY 2 — Pergunta 1
+"Se você pudesse escolher destino agora, seria..."
+A: Cidade histórica europeia 🏰
+B: Praia paradisíaca no Caribe 🏖️
+
+STORY 3 — Pergunta 2
+"No hotel, você prefere..."
+A: Ficar e relaxar
+B: Sair explorar desde cedo
+
+STORY 4 — Pergunta 3
+"Quando não entende o idioma local, você..."
+A: Usa o celular pra traduzir
+B: Tenta se virar com gestos
+
+STORY 5 — Resultado + CTA
+"Qualquer que seja seu perfil, o idioma muda tudo.
+Com inglês, francês ou espanhol, você não só visita o destino — você vive ele."
+[Link na bio]`,
+    structure: `5 stories sequenciais. Stickers de enquete nativos do Instagram. Design navy/mustard. Tipografia bold. Último story com CTA para o link da bio.`
+  },
+  {
+    day: 11, weekday: "Quinta",
+    format: "carrossel", pillar: "educativo",
+    title: "Por que o inglês que você aprendeu no colégio não funciona no mundo real",
+    hook: "Não é culpa sua. É o método.",
+    preview_emoji: "📚",
+    preview_color: "linear-gradient(135deg, #1A1525 0%, #2A2040 50%, #1A1525 100%)",
+    visual: `Slide 1: Capa dramática. Fundo escuro, texto Playfair Display: "Por que o inglês do colégio não funciona no mundo real." Abaixo: "Não é culpa sua."
+
+Slides: contraste visual entre o ensino tradicional (ícone livro, cor fria) e o ensino aplicado (ícone conversa, cor quente).`,
+    copy: `SLIDE 1 — CAPA
+"Por que o inglês que você aprendeu no colégio não funciona no mundo real."
+Não é culpa sua.
+
+SLIDE 2
+O ensino tradicional te ensina a escrever frases perfeitas que ninguém fala.
+"It is raining outside" — gramaticalmente impecável.
+"It's raining!" — como todo mundo fala.
+
+SLIDE 3
+Você aprende a conjugar verbos irregulares.
+Mas ninguém te ensinou como pedir ajuda num aeroporto.
+Ou reclamar de um produto defeituoso.
+Ou entender uma piada.
+
+SLIDE 4
+O problema não é o idioma.
+É o contexto que faltou.
+Inglês se aprende usando.
+Não memorizando.
+
+SLIDE 5
+O que muda quando o ensino é aplicado:
+→ Você pratica situações reais
+→ Você aprende como nativos falam de verdade
+→ Você constrói confiança, não só gramática
+
+SLIDE 6
+O idioma que você aprendeu no colégio não foi perdido.
+Ele é a base.
+Agora é hora de construir em cima dela.
+
+SLIDE 7 — ENCERRAMENTO
+"Você se identifica com isso?
+Comenta aqui: qual foi a pior situação que o inglês do colégio não te salvou? 😅"
+
+@vcbidiomas`,
+    structure: `7 slides. Visual de contraste (método antigo vs método aplicado). Paleta: slides de "problema" em tons frios, slides de "solução" em tons quentes (mustard/navy).`
+  },
+  {
+    day: 12, weekday: "Sexta",
+    format: "estatico", pillar: "posicionamento",
+    title: "VCB não vende fluência em 3 meses. Vende transformação real.",
+    hook: "Honestidade que poucos têm coragem de ter.",
+    preview_emoji: "🏛️",
+    preview_color: "linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 50%, #0A0A0A 100%)",
+    visual: `Post de posicionamento. Fundo quase preto (navy profundo). Tipografia grande e clara. Sem elementos desnecessários. Força está na mensagem.
+
+Texto em dois blocos: o que a VCB NÃO promete vs o que a VCB entrega. Logo clean no rodapé.`,
+    copy: `Nós não prometemos fluência em 3 meses.
+
+Não existe mágica.
+Não existe método que substitui dedicação.
+Não existe atalho real.
+
+O que a gente promete é diferente:
+
+Um ambiente sério.
+Professores humanos.
+Método que conecta idioma com o mundo real.
+E o suporte pra você ir mais longe do que imaginava.
+
+Aprender um idioma leva tempo.
+A transformação que ele gera dura a vida toda.
+
+VCB Idiomas & Turismo — Vila Velha, ES`,
+    structure: `Post estático 1080×1080px. Fundo navy profundo. Tipografia DM Sans, dois blocos de texto com espaçamento generoso. Logo no rodapé. Sem imagens — força na palavra.`
+  },
+  {
+    day: 13, weekday: "Sábado",
+    format: "reel", pillar: "comunidade",
+    title: "Nosso professor de Francês falou algo que ninguém esperava",
+    hook: "A frase que muda a forma de ver o aprendizado",
+    preview_emoji: "🎤",
+    preview_color: "linear-gradient(135deg, #0D1B2A 0%, #1A2E45 50%, #0D1B2A 100%)",
+    visual: `Reel com professor de francês on camera. Clima de bastidor, informal. Câmera próxima. Edição com corte dinâmico.`,
+    copy: `[GANCHO — 0:00–0:05]
+Professor direto pra câmera: "Tem uma coisa que eu digo pra todo aluno no primeiro dia de aula..."
+
+[DESENVOLVIMENTO — 0:06–0:45]
+"Que o objetivo não é você falar francês perfeito no final do curso.
+
+O objetivo é você chegar em Paris — ou em qualquer país francófono — e se sentir em casa.
+
+Poder pedir o pão na padaria.
+Entender o que o garçom tá falando.
+Conversar com alguém na fila do museu.
+
+Isso não é pouco. Isso é mudar de vida.
+
+O francês que você aprende aqui não vai ficar no caderno. Vai com você quando você embarcar."
+
+[CONCLUSÃO — 0:46–0:58]
+"É isso que a gente faz aqui na VCB.
+Qual país você quer visitar e falar o idioma de lá?"
+
+[CTA]
+Comenta 👇`,
+    structure: `Reel 9:16. 58 segundos. Professor on camera, tom informal e autêntico. Pode ter legendas automáticas. Música instrumental francesa de fundo (baixo volume).`
+  },
+  {
+    day: 14, weekday: "Domingo",
+    format: "carrossel", pillar: "mito",
+    title: "\"Eu não tenho talento pra idiomas.\" — A frase que mais atrasa o mundo.",
+    hook: "Talento não existe. Método existe. Consistência existe.",
+    preview_emoji: "🧠",
+    preview_color: "linear-gradient(135deg, #1A0D0D 0%, #2A1A1A 50%, #1A0D0D 100%)",
+    visual: `Slide 1: Capa com a frase em aspas, em tipografia dramática. Fundo com textura. Efeito de "risco" na palavra "talento".
+
+Slides seguintes: argumentação clara e empoderadora.`,
+    copy: `SLIDE 1 — CAPA
+"Eu não tenho talento pra idiomas."
+A frase que mais atrasa sonhos.
+
+SLIDE 2
+Nenhum ser humano nasceu falando dois idiomas.
+
+Nenhum.
+
+Todos aprenderam. Todos erraram. Todos demoraram.
+O que muda é só o método e a consistência.
+
+SLIDE 3
+O "talento" que você admira em alguém que fala outra língua?
+São horas.
+São anos.
+É exposição constante ao idioma.
+É erro atrás de erro até virar fluência.
+
+SLIDE 4
+Pesquisas mostram que qualquer adulto saudável é capaz de aprender outro idioma.
+O que varia não é capacidade.
+É motivação. Método. Consistência.
+
+SLIDE 5
+Você aprendeu português — o idioma mais irregular e complexo do mundo ocidental.
+Se você conseguiu isso sendo bebê, imagina o que consegue agora com método e motivação real.
+
+SLIDE 6
+O talento pra idiomas não existe.
+A decisão de começar, sim.
+
+SLIDE 7 — ENCERRAMENTO
+"O que te faz acreditar que não tem talento pra idiomas?"
+Conta pra gente nos comentários.
+A resposta pode surpreender você.`,
+    structure: `7 slides. Visual impactante na capa. Tom empoderador e direto. Argumentação progressiva. CTA de reflexão no final.`
+  },
+  {
+    day: 15, weekday: "Segunda",
+    format: "estatico", pillar: "inspiracao",
+    title: "Metade do caminho. Qual idioma te leva pra onde você quer ir?",
+    hook: "Post especial de meio de mês — reflexão sobre destinos e sonhos",
+    preview_emoji: "🗺️",
+    preview_color: "linear-gradient(135deg, #0D1B2A 0%, #1A3050 50%, #0D1B2A 100%)",
+    visual: `Post estático com mapa-mundi estilizado ao fundo (baixa opacidade). Três marcadores de localização: London (inglês), Paris (francês), Barcelona (espanhol). Cada marcador com a bandeira e a palavra-chave do destino. Texto central: "Qual idioma te leva pra onde você quer ir?" Logo VCB.`,
+    copy: `Todo destino fala um idioma.
+
+🇬🇧 Londres, Nova York, Toronto, Sidney — Inglês
+🇫🇷 Paris, Montreal, Bruxelas, Genebra — Francês
+🇪🇸 Barcelona, Buenos Aires, Cidade do México — Espanhol
+
+Você não precisa escolher um só.
+Mas precisa começar.
+
+Qual destino tá na sua lista?
+Comenta aqui 📍
+
+VCB Idiomas & Turismo`,
+    structure: `Post estático 1080×1080px. Mapa estilizado. Marcadores de destino. Paleta VCB. Call-to-action de engajamento.`
+  },
+  {
+    day: 16, weekday: "Terça",
+    format: "reel", pillar: "educativo",
+    title: "Essa expressão em inglês você NÃO aprende no livro",
+    hook: "Situação real: pedindo desculpa de forma natural como nativo",
+    preview_emoji: "🗣️",
+    preview_color: "linear-gradient(135deg, #0D1B2A 0%, #152030 50%, #0D1B2A 100%)",
+    visual: `Reel com professor simulando uma situação real. Câmera fixa. Cena curta e direta ao ponto. Texto sobreposto com a expressão destacada em mustard.`,
+    copy: `[GANCHO — 0:00–0:04]
+"Você provavelmente aprendeu 'I'm sorry' pra pedir desculpa. Mas sabia que tem uma forma muito mais natural?"
+
+[DESENVOLVIMENTO — 0:05–0:45]
+Situação 1:
+❌ "I'm sorry for the inconvenience." (formal demais)
+✅ "My bad!" (casual, coloquial — como nativo fala entre amigos)
+
+Situação 2:
+❌ "I apologize." (soa robótico no dia a dia)
+✅ "I totally messed up, I'm sorry." (honesto, humano)
+
+Situação 3 — quando você não entendeu:
+❌ "Please, could you repeat?"
+✅ "Sorry, could you say that again?" ou simplesmente "Come again?"
+
+"O inglês do livro é correto. O inglês da vida é diferente. E é o segundo que você vai usar no mundo real."
+
+[CONCLUSÃO — 0:46–0:55]
+"Salva esse vídeo. Na próxima viagem, você agradece."
+
+[CTA]
+"Comenta qual expressão te pegou de surpresa!"`,
+    structure: `Reel 9:16. 55 segundos. Professor + texto sobreposto nas expressões. Três situações comparativas. Música leve.`
+  },
+  {
+    day: 17, weekday: "Quarta",
+    format: "carrossel", pillar: "inspiracao",
+    title: "5 coisas que só fazem sentido quando você viaja com o idioma",
+    hook: "Não é sobre traduzir. É sobre pertencer.",
+    preview_emoji: "🌟",
+    preview_color: "linear-gradient(135deg, #0D1B2A 0%, #1C2A3A 50%, #0D1B2A 100%)",
+    visual: `Slide 1: Capa vibrante com foto de viagem (ou gradiente navy/mustard) e título impactante.
+Slides 2–6: Cada um com uma situação, ícone e texto narrativo curto.
+Slide 7: Encerramento com CTA.`,
+    copy: `SLIDE 1
+"5 coisas que só fazem sentido quando você viaja com o idioma."
+(Não é sobre traduzir. É sobre pertencer.)
+
+SLIDE 2
+1. Você entende a piada local.
+E ri junto. Aquele momento de conexão genuína que o Google Tradutor nunca vai te dar.
+
+SLIDE 3
+2. Você faz amigos que ficam.
+Não contatos de viagem. Amigos de verdade. Porque a conversa foi além do "where are you from?"
+
+SLIDE 4
+3. Você se perde — e encontra o caminho sozinho.
+Sem pânico. Você pede ajuda, entende a resposta, e isso muda tudo.
+
+SLIDE 5
+4. Você lê o cardápio de verdade.
+E descobre pratos que nunca teriam chegado até você pela foto.
+
+SLIDE 6
+5. Você sente que pertence.
+Mesmo que por alguns dias. Mesmo que com sotaque. Você estava lá de verdade.
+
+SLIDE 7
+"Qual dessas situações você mais quer viver?"
+📍 Comenta o destino que tá no seu coração.
+
+@vcbidiomas`,
+    structure: `7 slides. Slide 1: foto de viagem com overlay navy. Slides 2–6: fundo off-white com ícone de emoji, texto narrativo. Slide 7: navy com CTA.`
+  },
+  {
+    day: 18, weekday: "Quinta",
+    format: "story", pillar: "comunidade",
+    title: "Bastidores: um dia de aula na VCB",
+    hook: "Stories de bastidor mostrando a humanidade do ambiente",
+    preview_emoji: "🏫",
+    preview_color: "linear-gradient(135deg, #0D1B2A 0%, #1A2A3A 50%, #0D1B2A 100%)",
+    visual: `Série de stories de bastidor. Fotos e vídeos curtos do ambiente da escola, professores preparando aula, alunos em atividade. Tom casual, autêntico. Sem produção excessiva.`,
+    copy: `STORY 1
+[Foto da sala de aula ou corredor]
+Texto: "Um dia normal aqui na VCB..."
+
+STORY 2
+[Foto ou vídeo curto: professor preparando material]
+Texto: "Professor [nome] montando a aula de hoje."
+(Sem spoiler do tema 😄)
+
+STORY 3
+[Vídeo curto de atividade em sala, sem identificar alunos — ou de propósito mostrando energia]
+Texto: "É assim que a gente aprende idioma de verdade."
+
+STORY 4 — CTA
+"Quer conhecer a VCB por dentro?
+Manda um 'oi' no direct 👋"
+
+[Link para WhatsApp ou formulário]`,
+    structure: `4 stories sequenciais. Conteúdo de bastidor, naturalista. Textos curtos e diretos. Último story com CTA de contato.`
+  },
+  {
+    day: 19, weekday: "Sexta",
+    format: "estatico", pillar: "mito",
+    title: "Não. Adultos não aprendem idiomas mais devagar.",
+    hook: "A ciência diz o contrário do que te ensinaram.",
+    preview_emoji: "🔬",
+    preview_color: "linear-gradient(135deg, #0A0A1A 0%, #121225 50%, #0A0A1A 100%)",
+    visual: `Post clean e direto. Fundo escuro (navy profundo). Título principal em Playfair Display: "Adultos não aprendem idiomas mais devagar." Com "Não." em vermelho VCB antes. Abaixo: texto de contexto em DM Sans regular. Logo VCB.`,
+    copy: `Não. Adultos não aprendem idiomas mais devagar.
+
+O que muda não é a velocidade.
+É a motivação e o método.
+
+Crianças têm tempo ilimitado, exposição constante e zero vergonha de errar.
+
+Adultos têm contexto real, capacidade analítica e — quando motivados — aprendem estruturas muito mais rápido.
+
+A ciência confirma: adultos focados aprendem gramática e vocabulário com mais eficiência do que crianças.
+
+O que você precisa não é ser mais jovem.
+É ter mais método e menos medo.
+
+VCB Idiomas & Turismo`,
+    structure: `Post estático 1080×1080px. Fundo navy profundo. Tipografia forte. Contraste alto. Logo e localização no rodapé.`
+  },
+  {
+    day: 20, weekday: "Sábado",
+    format: "reel", pillar: "inspiracao",
+    title: "Se você tivesse começado há 1 ano, onde estaria hoje?",
+    hook: "A pergunta que faz todo mundo parar e pensar",
+    preview_emoji: "⏰",
+    preview_color: "linear-gradient(135deg, #0D1B2A 0%, #0D2A1A 50%, #0D1B2A 100%)",
+    visual: `Reel filosófico e emocional. Começa com texto na tela em slow motion. Trilha sonora marcante. Alternância de tela preta com frases e imagens de viagem/estudo.`,
+    copy: `[GANCHO — 0:00–0:06]
+Texto na tela, fade in lento:
+"Se você tivesse começado há 1 ano..."
+
+[DESENVOLVIMENTO — 0:07–0:48]
+"...hoje você já estaria respondendo e-mails em inglês.
+
+Já teria assistido sua série favorita sem legenda.
+
+Já teria conseguido aquela vaga que pedia o idioma.
+
+Já teria chegado naquele país e se sentido em casa.
+
+Já teria feito aquela viagem que você fica adiando.
+
+Um ano parece muito.
+Mas já passou um ano desde a última vez que você pensou nisso.
+
+E vai passar mais um.
+
+A diferença é só o que você faz enquanto ele passa."
+
+[CONCLUSÃO — 0:49–1:00]
+"Daqui a um ano, você pode olhar pra trás e agradecer que começou hoje."
+
+[LOGO + CTA]
+VCB Idiomas & Turismo
+Link na bio`,
+    structure: `Reel 9:16. 60 segundos. Texto animado em tela preta intercalado com imagens de viagem. Trilha emocional. Ritmo lento e reflexivo.`
+  },
+  {
+    day: 21, weekday: "Domingo",
+    format: "carrossel", pillar: "educativo",
+    title: "Espanhol, Inglês ou Francês: qual idioma faz mais sentido pra você?",
+    hook: "Não existe idioma certo. Existe o idioma certo pra você.",
+    preview_emoji: "🌐",
+    preview_color: "linear-gradient(135deg, #0D1B2A 0%, #1A2030 50%, #0D1B2A 100%)",
+    visual: `Slide 1: Capa com os três idiomas em destaque (inglês em vermelho VCB, francês em azul VCB, espanhol em verde VCB). Título em Playfair Display.
+
+Slides seguintes: 1 slide por idioma com mapa, países, contexto e para quem faz sentido.
+
+Slide final: CTA de escolha.`,
+    copy: `SLIDE 1
+"Inglês, Espanhol ou Francês?"
+(Não existe resposta errada. Existe a certa pra você.)
+
+SLIDE 2 — INGLÊS 🇺🇸🇬🇧
+O idioma da comunicação global.
+→ 1,5 bilhão de falantes
+→ Negócios, tecnologia, ciência, entretenimento
+→ Indispensável em qualquer aeroporto do mundo
+Pra quem: quer oportunidades internacionais em qualquer área.
+
+SLIDE 3 — FRANCÊS 🇫🇷🇨🇦
+O idioma da cultura e das oportunidades ocultas.
+→ 29 países têm o francês como oficial
+→ Segundo idioma mais estudado no mundo
+→ Abre portas na Europa, África e Canadá
+Pra quem: sonha com Europa, gastronomia, arte ou carreira diplomática.
+
+SLIDE 4 — ESPANHOL 🇪🇸🇧🇷
+O idioma mais próximo de você — e de 500 milhões de pessoas.
+→ 21 países hispanófonos
+→ América Latina, Espanha, mercado internacional em crescimento
+→ O que o Brasil mais exporta culturalmente dialoga com o espanhol
+Pra quem: quer começar mais rápido e expandir pelo continente.
+
+SLIDE 5
+Você não precisa escolher só um.
+Mas se fosse começar hoje, qual desses destinos tá mais vivo na sua cabeça?
+
+SLIDE 6 — ENCERRAMENTO
+"Conta pra gente: qual idioma tá na sua lista — e por quê?"
+👇 Comenta aqui
+
+Na VCB, você encontra os três. @vcbidiomas`,
+    structure: `6 slides. Slide 1: capa tricolor. Slides 2–4: 1 idioma por slide (cor de acento VCB correspondente). Slide 5: reflexão. Slide 6: CTA.`
+  },
+  {
+    day: 22, weekday: "Segunda",
+    format: "story", pillar: "comunidade",
+    title: "Qual é o seu destino dos sonhos? A gente quer saber.",
+    hook: "Story com caixa de resposta + repost das melhores respostas",
+    preview_emoji: "💭",
+    preview_color: "linear-gradient(135deg, #0D1B2A 0%, #1A2E45 50%, #0D1B2A 100%)",
+    visual: `Story com fundo gradiente navy/azul. Foto de destino ao fundo com overlay. Texto: "Qual é o seu destino dos sonhos?" Caixa de resposta aberta.`,
+    copy: `STORY 1
+[Fundo: foto de viagem com overlay navy 60%]
+Texto: "Qual é o seu destino dos sonhos? 🌍"
+[Sticker: caixa de resposta aberta]
+
+STORY 2 (postar logo depois)
+"Agora a pergunta que importa de verdade..."
+[Sticker: enquete]
+A: Você já sabe o idioma do destino?
+B: Ainda não... mas vai aprender 😉
+
+STORY 3 (dia seguinte — repost)
+[Repostar as melhores respostas com crédito]
+"Vocês nos surpreenderam com esses destinos 😍"
+"Qual idioma vai te levar até lá?"`,
+    structure: `3 stories. Story 1: caixa de resposta. Story 2: enquete de acompanhamento. Story 3 (dia seguinte): repost das respostas. Estratégia de comunidade e geração de conteúdo.`
+  },
+  {
+    day: 23, weekday: "Terça",
+    format: "estatico", pillar: "posicionamento",
+    title: "A VCB tem agência de turismo. E isso não é por acaso.",
+    hook: "O motivo estrutural que separa a VCB das outras escolas",
+    preview_emoji: "🏢",
+    preview_color: "linear-gradient(135deg, #0D1B2A 0%, #1A2E45 50%, #0D1B2A 100%)",
+    visual: `Post com dois elementos visuais conectados: ícone de escola + ícone de avião, unidos por uma linha dourada. Texto de posicionamento em DM Sans. Logo VCB. Fundo navy.`,
+    copy: `A VCB é uma escola de idiomas com agência de turismo integrada.
+
+Isso não é um detalhe.
+
+É o nosso ponto de vista sobre o que aprender um idioma significa.
+
+O idioma não termina na sala de aula.
+Ele começa ali.
+
+Termina no aeroporto. Na cidade estrangeira. Na conversa que muda tudo.
+Na viagem que você não imaginou fazer.
+
+Por isso a VCB existe assim.
+Para que o caminho do aprendizado e o caminho do mundo sejam o mesmo.
+
+VCB Idiomas & Turismo — Vila Velha, ES`,
+    structure: `Post estático 1080×1080px. Visual conceitual (escola + avião conectados). Texto de posicionamento. Tom institucional, mas humano. Paleta navy/mustard.`
+  },
+  {
+    day: 24, weekday: "Quarta",
+    format: "reel", pillar: "educativo",
+    title: "Como pedir uma recomendação de restaurante em Paris — em francês",
+    hook: "Uma situação real. Um francês real. Resultado real.",
+    preview_emoji: "🗼",
+    preview_color: "linear-gradient(135deg, #0D1B2A 0%, #1A1A35 50%, #0D1B2A 100%)",
+    visual: `Reel com professor de francês simulando a situação. Pode usar props simples: mesa, cardápio impresso. Tom leve e divertido. Legenda em francês e tradução em português sobreposta.`,
+    copy: `[GANCHO — 0:00–0:05]
+Professor (com sotaque francês ou exagerado): "Você chegou em Paris. Está com fome. E quer comer onde os locais comem. O que você faz?"
+
+[DESENVOLVIMENTO — 0:06–0:48]
+"Primeiro: você para alguém na rua — de preferência fora da área turística.
+
+E fala:
+'Excusez-moi, vous connaissez un bon restaurant près d'ici?'
+(Com licença, você conhece um bom restaurante perto daqui?)
+
+Se a pessoa perguntar o que você prefere:
+'Je préfère quelque chose de typique, pas touristique.'
+(Prefiro algo típico, nada turístico.)
+
+Se você não entender a resposta:
+'Pouvez-vous répéter plus lentement, s'il vous plaît?'
+(Pode repetir mais devagar, por favor?)
+
+Não precisa ser perfeito.
+Precisa ser real."
+
+[CONCLUSÃO — 0:49–0:58]
+"Isso é o que você aprende aqui.
+Não o francês do livro. O francês da vida."
+
+[CTA]
+"Salva esse vídeo pro dia que você for pra Paris 🗼"`,
+    structure: `Reel 9:16. 58 segundos. Professor simulando situação real. Legenda bilíngue sobreposta. Música francesa instrumental.`
+  },
+  {
+    day: 25, weekday: "Quinta",
+    format: "carrossel", pillar: "comunidade",
+    title: "Professores da VCB respondem: qual momento de aluno você nunca vai esquecer?",
+    hook: "Histórias reais de dentro da sala de aula",
+    preview_emoji: "❤️",
+    preview_color: "linear-gradient(135deg, #1A0D0D 0%, #2A1515 50%, #1A0D0D 100%)",
+    visual: `Slide 1: Capa com foto dos professores (ou ilustração humanizada). Título em Playfair Display.
+
+Slides 2–5: Um depoimento por professor. Foto e nome (se autorizado) ou inicial e área. Texto em primeira pessoa.
+
+Slide 6: Pergunta de engajamento para o público.`,
+    copy: `SLIDE 1
+"Professores da VCB respondem:"
+"Qual momento de aluno você nunca vai esquecer?"
+
+SLIDE 2 — Professor de Inglês
+"Teve um aluno que chegou dizendo que nunca ia conseguir. Depois de seis meses, ele mandou uma mensagem do aeroporto em Dublin: 'Consegui me virar sozinho.' Esse tipo de coisa você não esquece."
+
+SLIDE 3 — Professora de Francês
+"Uma aluna chorou na aula quando conseguiu entender uma música da Edith Piaf sem tradução. Ela disse: 'Agora sinto que a música finalmente me pertence.' Isso é o que o idioma faz."
+
+SLIDE 4 — Professor de Espanhol
+"Tinha um aluno que tinha vergonha de falar. Qualquer erro, ele travava. No último dia do semestre, ele fez uma apresentação inteira em espanhol — e a turma aplaudiu de pé. Ele ficou vermelho, mas sorriu do começo ao fim."
+
+SLIDE 5 — (Professor adicional ou Ana/Achraf)
+"O que eu mais gosto é quando o aluno percebe que sabe mais do que achava. Isso acontece toda semana aqui. E nunca fica barato de ver."
+
+SLIDE 6 — ENCERRAMENTO
+"Você tem um momento assim na sua memória de estudante?
+Conta pra gente nos comentários 👇"
+
+Com carinho, @vcbidiomas`,
+    structure: `6 slides. Slide 1: capa com foto. Slides 2–5: depoimento individual (foto + texto). Slide 6: CTA emocional. Paleta quente (navy/mustard/vermelho VCB).`
+  },
+  {
+    day: 26, weekday: "Sexta",
+    format: "estatico", pillar: "inspiracao",
+    title: "Tem um mundo inteiro esperando por você. Ele fala outro idioma.",
+    hook: "Post de fim de semana para quem sonha grande",
+    preview_emoji: "🌌",
+    preview_color: "linear-gradient(135deg, #050A14 0%, #0D1B2A 50%, #050A14 100%)",
+    visual: `Post visualmente forte. Fundo quase negro com estrelas ou luzes de cidade ao fundo (baixa opacidade). No centro, tipografia Playfair Display itálica grande: "Tem um mundo inteiro esperando por você." Abaixo, em DM Sans menor: "Ele fala outro idioma." Linha mustard. Logo VCB.`,
+    copy: `Tem um mundo inteiro esperando por você.
+
+Ele fala outro idioma.
+
+Mas isso não é um obstáculo.
+É um convite.
+
+Um convite pra você crescer.
+Pra você se comunicar além das fronteiras que cresceu conhecendo.
+Pra você descobrir que é maior do que pensava.
+
+Boa sexta. Bom fim de semana.
+Sonha grande.
+
+🌍 VCB Idiomas & Turismo`,
+    structure: `Post estático 1080×1080px. Fundo escuro (quase preto). Tipografia elegante e emocional. Mínimo de elementos. Máximo de impacto.`
+  },
+  {
+    day: 27, weekday: "Sábado",
+    format: "reel", pillar: "mito",
+    title: "\"Vou aprender sozinho pelo YouTube.\" — Vamos conversar sobre isso.",
+    hook: "Sem julgamento. Com honestidade.",
+    preview_emoji: "📺",
+    preview_color: "linear-gradient(135deg, #1A0A0A 0%, #2A1010 50%, #1A0A0A 100%)",
+    visual: `Reel conversacional. Tom honesto e sem arrogância. Professor ou apresentador falando diretamente pra câmera.`,
+    copy: `[GANCHO — 0:00–0:05]
+"Sem julgamento nenhum — mas vamos ser honestos sobre aprender idioma só pelo YouTube."
+
+[DESENVOLVIMENTO — 0:06–0:48]
+"YouTube é incrível. Conteúdo gratuito, acesso ilimitado, nativos ensinando.
+
+Mas tem uma coisa que o YouTube não faz:
+Ele não te responde.
+Não corrige seu sotaque.
+Não percebe quando você travou na mesma estrutura pela décima vez.
+Não cria contexto pra você usar o idioma de verdade.
+
+Muita gente passa anos assistindo aula no YouTube e continua no mesmo nível.
+Não porque o conteúdo é ruim.
+Mas porque consumir não é o mesmo que praticar.
+
+Aprender idioma precisa de troca.
+De alguém que te desafia.
+De contexto real.
+De feedback imediato.
+
+YouTube alimenta o início da jornada.
+Mas raramente é suficiente pra te levar até o fim."
+
+[CONCLUSÃO — 0:49–0:58]
+"Se você tá usando o YouTube, continue. Use como complemento.
+Mas se quer ir mais longe — a gente pode te ajudar nisso."
+
+[CTA]
+"Comenta: você aprende por conta ou já teve aula formal? O que funcionou mais?"`,
+    structure: `Reel 9:16. 58 segundos. Tom honesto, não vendedor. Professor on camera. Edição simples. Texto de apoio nas telas-chave.`
+  },
+  {
+    day: 28, weekday: "Domingo",
+    format: "carrossel", pillar: "educativo",
+    title: "O que 6 meses de inglês podem mudar na sua vida profissional",
+    hook: "Não estamos falando de currículo. Estamos falando de posição.",
+    preview_emoji: "💼",
+    preview_color: "linear-gradient(135deg, #0D1B2A 0%, #0D2030 50%, #0D1B2A 100%)",
+    visual: `Slide 1: Capa com símbolo de crescimento (seta ou escada estilizada). Fundo navy. Paleta VCB.
+
+Slides internos: situações profissionais reais antes/depois.
+
+Slide final: CTA reflexivo.`,
+    copy: `SLIDE 1
+"O que 6 meses de inglês podem mudar na sua vida profissional."
+(Não é sobre currículo. É sobre posição.)
+
+SLIDE 2
+📧 Você começa a participar de reuniões internacionais.
+Não como ouvinte. Como contribuidor.
+
+SLIDE 3
+📋 Aquela vaga que antes você ignorava?
+Passa a ser uma candidatura real.
+O idioma remove a barreira de entrada.
+
+SLIDE 4
+💬 Você para de depender de intermediários.
+Negocia diretamente. Entende o briefing original. Responde sem ter que esperar tradução.
+
+SLIDE 5
+🌐 Você acessa o mercado de trabalho remoto global.
+Plataformas internacionais, clientes de outros países, projetos que pagam em outra moeda.
+
+SLIDE 6
+📈 Sua percepção de valor muda.
+E a dos outros sobre você também.
+O idioma comunica competência antes de você falar a primeira palavra.
+
+SLIDE 7 — ENCERRAMENTO
+"Onde você quer estar profissionalmente em 6 meses?"
+Comenta aqui. A gente quer acompanhar essa jornada.
+
+@vcbidiomas`,
+    structure: `7 slides. Capa com ícone de crescimento. Slides internos: ícone + situação profissional. Narrativa progressiva. CTA de reflexão e conexão.`
+  },
+  {
+    day: 29, weekday: "Segunda",
+    format: "story", pillar: "conversao",
+    title: "Última semana do mês. Você ainda não começou?",
+    hook: "Story de conversão suave — sem pressão, com verdade",
+    preview_emoji: "🚀",
+    preview_color: "linear-gradient(135deg, #0D1B2A 0%, #1A2E45 50%, #0D1B2A 100%)",
+    visual: `Story com contador regressivo ou calendário visual. Fundo navy. Texto direto e sem melodrama. CTA claro para link ou WhatsApp.`,
+    copy: `STORY 1
+"Último mês do calendário. Você ainda tá pensando em começar?"
+
+[Visual: calendário com os dias marcados]
+
+STORY 2
+"Não é sobre o momento perfeito.
+Nunca é.
+
+É sobre você decidir que o próximo passo importa mais do que o medo de dar ele."
+
+STORY 3 — CTA
+"A VCB tem turmas abertas.
+Inglês, Francês e Espanhol.
+Presencial em Vila Velha.
+
+👉 Manda um 'quero começar' no nosso WhatsApp."
+[Link ativo no story]`,
+    structure: `3 stories. Story 1: gancho reflexivo. Story 2: motivação sem pressão. Story 3: CTA direto para WhatsApp. Design navy/mustard. CTA claro.`
+  },
+  {
+    day: 30, weekday: "Terça",
+    format: "estatico", pillar: "inspiracao",
+    title: "30 dias de conteúdo. Uma só mensagem: o mundo te espera.",
+    hook: "Post de encerramento de ciclo — marca posicionada, comunidade ativada.",
+    preview_emoji: "🌅",
+    preview_color: "linear-gradient(135deg, #0D1B2A 0%, #1A3050 40%, #E8A020 100%)",
+    visual: `Post de encerramento de ciclo. Gradiente do navy ao mustard (nascer do sol). Tipografia Playfair Display itálica: "O mundo te espera." Abaixo, em DM Sans: "E agora você sabe o caminho." Logo VCB centralizado. Linha mustard. Minimalista e poderoso.`,
+    copy: `O mundo te espera.
+
+E agora você sabe o caminho.
+
+Obrigado por acompanhar cada post.
+Por cada comentário.
+Por cada reflexão.
+
+Isso é o que a VCB acredita:
+que o idioma não é o destino.
+É o que te leva até ele.
+
+Até o próximo ciclo. 🌍
+
+VCB Idiomas & Turismo — Vila Velha, ES
+#VCBIdiomas #Inglês #Francês #Espanhol #Viagem #Intercâmbio`,
+    structure: `Post estático 1080×1080px. Gradiente navy → mustard (nascer do sol). Tipografia elegante. Minimalista. Encerramento de ciclo editorial.`
+  }
+];
+
+const formatColors = {
+  reel: '#E74C3C',
+  carrossel: '#3498DB',
+  estatico: '#E8A020',
+  story: '#27AE60'
+};
+
+const formatLabels = {
+  reel: 'Reel',
+  carrossel: 'Carrossel',
+  estatico: 'Estático',
+  story: 'Story'
+};
+
+const pillarLabels = {
+  educativo: 'Educação Aplicada',
+  mito: 'Quebra de Mitos',
+  inspiracao: 'Histórias & Inspiração',
+  comunidade: 'Comunidade',
+  posicionamento: 'Posicionamento',
+  conversao: 'Conversão'
+};
+
+function renderGrid(data) {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  data.forEach(post => {
+    const card = document.createElement('div');
+    card.className = 'post-card';
+    card.dataset.format = post.format;
+    card.dataset.pillar = post.pillar;
+    card.onclick = () => openModal(post);
+
+    card.innerHTML = `
+      <div class="card-preview" style="background: ${post.preview_color}">
+        <div class="preview-gradient-1">
+          <div class="preview-accent">${post.preview_emoji}</div>
+          <div class="preview-mustard-line"></div>
+          <div class="preview-text-main" style="font-size:14px;max-width:240px">${post.hook}</div>
+        </div>
+        <div class="day-badge">Dia ${post.day}</div>
+        <div class="format-badge badge-${post.format}">${formatLabels[post.format]}</div>
+      </div>
+      <div class="card-body">
+        <div class="pillar-tag">${pillarLabels[post.pillar]}</div>
+        <div class="card-title">${post.title}</div>
+        <div class="card-hook">${post.hook}</div>
+      </div>
+      <div class="card-footer">
+        <span class="weekday">${post.weekday}</span>
+        <span class="see-more">Ver completo →</span>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function filterPosts(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const cards = document.querySelectorAll('.post-card');
+  cards.forEach(card => {
+    if (type === 'all') {
+      card.classList.remove('hidden');
+    } else if (['reel', 'carrossel', 'estatico', 'story'].includes(type)) {
+      card.dataset.format === type ? card.classList.remove('hidden') : card.classList.add('hidden');
+    } else {
+      card.dataset.pillar === type ? card.classList.remove('hidden') : card.classList.add('hidden');
+    }
+  });
+}
+
+function openModal(post) {
+  const overlay = document.getElementById('modalOverlay');
+  const meta = document.getElementById('modalMeta');
+  const title = document.getElementById('modalTitle');
+  const pillar = document.getElementById('modalPillar');
+  const body = document.getElementById('modalBody');
+
+  meta.innerHTML = `
+    <span class="format-badge badge-${post.format}" style="position:relative;top:auto;right:auto;">${formatLabels[post.format]}</span>
+    <span class="day-badge" style="position:relative;top:auto;left:auto;">Dia ${post.day} — ${post.weekday}</span>
+  `;
+
+  title.textContent = post.title;
+  pillar.textContent = pillarLabels[post.pillar];
+
+  const copyFormatted = post.copy.replace(/\[([^\]]+)\]/g, '<strong style="color:var(--mustard)">[$1]</strong>');
+
+  body.innerHTML = `
+    <div>
+      <div class="section-label">📋 Estrutura Visual</div>
+      <div class="visual-box">
+        <div class="section-content">${post.structure}</div>
+      </div>
+      <div style="margin-top:16px">
+        <div class="section-label">🎨 Briefing Visual Detalhado</div>
+        <div class="visual-box">
+          <div class="section-content">${post.visual}</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">✍️ Copy Completo</div>
+      <div class="copy-box">
+        <div class="copy-highlight">${post.hook}</div>
+        <div class="section-content" style="margin-top:12px">${post.copy}</div>
+      </div>
+    </div>
+  `;
+
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalBtn();
+}
+
+function closeModalBtn() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModalBtn();
+});
+
+renderGrid(posts);
+</script>
+</body>
+</html>
